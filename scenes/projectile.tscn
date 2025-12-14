@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://chjg2vtojreoq"]
+
+[ext_resource type="Script" uid="uid://by1ejy756ibc1" path="res://scripts/projectile.gd" id="1_c8fcr"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_akgne"]
+radius = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c8fcr"]
+albedo_color = Color(1, 0.95686275, 0.02745098, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_6aapk"]
+material = SubResource("StandardMaterial3D_c8fcr")
+radius = 0.2
+height = 0.4
+
+[node name="Area3D" type="Area3D"]
+script = ExtResource("1_c8fcr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_akgne")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("SphereMesh_6aapk")

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://ctuxl2dn2vcpg"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_lpngd"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_12acp"]
+radius = 0.3
+height = 0.6
+
+[node name="Area3D" type="Area3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("SphereShape3D_lpngd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_12acp")
